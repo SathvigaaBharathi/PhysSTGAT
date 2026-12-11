@@ -1,0 +1,8 @@
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.13.1
+rasterio==1.4.3
+pyproj==3.6.1
+matplotlib==3.9.4
+torch==2.2.2
+torch-geometric==2.5.3

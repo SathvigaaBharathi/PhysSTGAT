@@ -1,0 +1,12 @@
+/datasets/
+/outputs/
+/venv/
+/.venv/
+__pycache__/
+.DS_Store
+*.pt
+*.npz
+*.tif
+*.tif.aux.xml
+*.csv
+*.png
