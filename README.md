@@ -35,3 +35,26 @@ The first two stages generate simulated daily well depths and raster-aligned sup
 ## Interpreting the experiment
 
 Well-depth labels are a seeded rainfall-response simulation around fixed station metadata and anchor depths. The four spatial folds hold out wells from residual calibration only, and use one shared backbone trained with all wells. The basin-wide map calibrates with all available station residuals. Independent field validation would require observed well depths and fold-specific model training.
+
+## Reproduce the baseline, ablation, and diagnostic analyses
+
+After the core pipeline, run the following from the same checkout.
+
+```sh
+export MPLBACKEND=Agg
+python run_baselines.py
+python benchmark_summary.py
+python run_ablations.py
+python explainability_shap.py
+python mc_dropout_uncertainty.py
+```
+
+| Command | Outputs and evaluation protocol |
+| --- | --- |
+| `run_baselines.py` | Random Forest, RNN, LSTM, isotropic GCN–GRU, and ConvLSTM fitted separately in four spatial folds. Writes `baseline_evaluation_results.csv`, station metrics, and prediction arrays. |
+| `benchmark_summary.py` | Combines actual baseline results and the two SOTA station CSVs into `comprehensive_model_benchmark_comparison.csv`. The evaluation column records the different holdout protocols. SOTA final-day statistics use depths rounded in the source CSVs. |
+| `run_ablations.py` | Five variants and a full control trained with the same local-window fold protocol. Writes `ablation_evaluation_results.csv`, station metrics, and prediction arrays. The full control is computed during the run. The default initializes each fold independently. For the historical shared initialization, pass `--warm-start phys_stgat_sota.pt`. That checkpoint is trained using all wells and can carry held-out information into a fold. |
+| `explainability_shap.py` | Uses the SOTA checkpoint for feature, temporal, spatial, and station attributions. The GRU and depth head form the explanation model, with graph attention bypassed. Writes figures and tables under `outputs/figures/phase4/` and `outputs/tables/phase4/`. |
+| `mc_dropout_uncertainty.py` | Uses the SOTA checkpoint and 50 stochastic depth-head passes to produce final-day uncertainty GeoTIFFs, maps, and station/zonal tables in the same output directories. Intervals describe model variation on simulated targets. Station total intervals use a fixed historical residual scale. |
+
+The ablation control uses the ablation loss definitions and local windows, so its scores describe a separate evaluation from the basin-wide SOTA training and IDW calibration. All four workflows use the same simulated well-depth target series.
