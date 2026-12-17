@@ -1,0 +1,8 @@
+# Pass 1 comparison protocol
+
+- Reuse the 15 stations, frozen four outer folds, and five saved model seeds. All fitted comparators use only the corresponding training wells. The targets are simulated.
+- At each of 2, 5 and 10 km, compare ordinary kriging on training depths with regression kriging on training residuals. Use the same exponential covariance and 0.2 nugget fraction in both. Retain 5 km as the primary setting for continuity with the locked v3 protocol. The original protocol gives no independent physical justification for that scale. Treat 2 and 10 km as fixed sensitivity settings and report all three.
+- Reuse the original two-variable ridge specification and its inner leave-one-well-out penalty selection. Validate reproduced ridge and 5 km regression kriging predictions against the archived vectors.
+- Use the published 50,000 paired station bootstrap draws and 32,768 exact station-wise swaps, keeping all seed predictions for each station together. Report exploratory, unadjusted p-values conditional on the frozen folds. Station dependence can limit the interpretation of intervals and tests.
+- Define endpoint rise as day-1 depth minus day-29 depth. Compare raw and adjusted models with zero change and the corresponding training wells' mean change. For demeaned anomaly RMSE, a flat trajectory produces zero predicted anomaly. For reference, also show the training-fold mean trajectory, centred over time.
+- Report sample standard deviations over seeds and per-fold error for the raw model. Include squared-error shares for both the seed-mean predictions and the errors averaged across seeds to distinguish the referee's Table 7 calculation from benchmark RMSE.

@@ -1,0 +1,109 @@
+{
+  "station_order": [
+    "AP_GUN_MGL_01",
+    "AP_GUN_TDP_02",
+    "AP_GUN_CKK_03",
+    "AP_GUN_NWL_04",
+    "AP_GUN_YRB_05",
+    "AP_GUN_PNM_06",
+    "AP_GUN_KZA_07",
+    "AP_GUN_ATM_08",
+    "AP_GUN_NDM_09",
+    "AP_GUN_KRG_10",
+    "AP_GUN_MDD_11",
+    "AP_GUN_UDV_12",
+    "AP_GUN_KLK_13",
+    "AP_GUN_VDW_14",
+    "AP_GUN_PVD_15"
+  ],
+  "folds": [
+    {
+      "fold": 0,
+      "train": [
+        "AP_GUN_MGL_01",
+        "AP_GUN_TDP_02",
+        "AP_GUN_CKK_03",
+        "AP_GUN_PNM_06",
+        "AP_GUN_KZA_07",
+        "AP_GUN_ATM_08",
+        "AP_GUN_MDD_11",
+        "AP_GUN_UDV_12",
+        "AP_GUN_KLK_13",
+        "AP_GUN_VDW_14",
+        "AP_GUN_PVD_15"
+      ],
+      "test": [
+        "AP_GUN_NWL_04",
+        "AP_GUN_YRB_05",
+        "AP_GUN_NDM_09",
+        "AP_GUN_KRG_10"
+      ]
+    },
+    {
+      "fold": 1,
+      "train": [
+        "AP_GUN_MGL_01",
+        "AP_GUN_CKK_03",
+        "AP_GUN_NWL_04",
+        "AP_GUN_YRB_05",
+        "AP_GUN_KZA_07",
+        "AP_GUN_ATM_08",
+        "AP_GUN_NDM_09",
+        "AP_GUN_KRG_10",
+        "AP_GUN_KLK_13",
+        "AP_GUN_VDW_14",
+        "AP_GUN_PVD_15"
+      ],
+      "test": [
+        "AP_GUN_TDP_02",
+        "AP_GUN_PNM_06",
+        "AP_GUN_MDD_11",
+        "AP_GUN_UDV_12"
+      ]
+    },
+    {
+      "fold": 2,
+      "train": [
+        "AP_GUN_TDP_02",
+        "AP_GUN_NWL_04",
+        "AP_GUN_YRB_05",
+        "AP_GUN_PNM_06",
+        "AP_GUN_NDM_09",
+        "AP_GUN_KRG_10",
+        "AP_GUN_MDD_11",
+        "AP_GUN_UDV_12",
+        "AP_GUN_KLK_13",
+        "AP_GUN_VDW_14",
+        "AP_GUN_PVD_15"
+      ],
+      "test": [
+        "AP_GUN_MGL_01",
+        "AP_GUN_CKK_03",
+        "AP_GUN_KZA_07",
+        "AP_GUN_ATM_08"
+      ]
+    },
+    {
+      "fold": 3,
+      "train": [
+        "AP_GUN_MGL_01",
+        "AP_GUN_TDP_02",
+        "AP_GUN_CKK_03",
+        "AP_GUN_NWL_04",
+        "AP_GUN_YRB_05",
+        "AP_GUN_PNM_06",
+        "AP_GUN_KZA_07",
+        "AP_GUN_ATM_08",
+        "AP_GUN_NDM_09",
+        "AP_GUN_KRG_10",
+        "AP_GUN_MDD_11",
+        "AP_GUN_UDV_12"
+      ],
+      "test": [
+        "AP_GUN_KLK_13",
+        "AP_GUN_VDW_14",
+        "AP_GUN_PVD_15"
+      ]
+    }
+  ]
+}

@@ -58,3 +58,26 @@ python mc_dropout_uncertainty.py
 | `mc_dropout_uncertainty.py` | Uses the SOTA checkpoint and 50 stochastic depth-head passes to produce final-day uncertainty GeoTIFFs, maps, and station/zonal tables in the same output directories. Intervals describe model variation on simulated targets. Station total intervals use a fixed historical residual scale. |
 
 The ablation control uses the ablation loss definitions and local windows, so its scores describe a separate evaluation from the basin-wide SOTA training and IDW calibration. All four workflows use the same simulated well-depth target series.
+
+## Five-seed spatial benchmark
+
+The spatial benchmark uses four frozen station folds and seeds 42–46.
+Run the following commands from the repository root after placing the required
+inputs at the paths listed in `results_matched_5seed/inputs_and_code.sha256`.
+The archived benchmark environment used Python 3.9, PyTorch Geometric 2.6.1,
+and scikit-learn 1.6.1. Use those versions for the commands below.
+
+```sh
+python -u -m spatial_benchmark.run
+python results_matched_5seed/compute_all_metrics.py
+python results_matched_5seed/revision/run_followup.py
+python results_matched_5seed/revision/pass1/run_pass1.py
+python results_matched_5seed/revision/pass2/audit_grids.py
+python results_matched_5seed/revision/pass2/replay_mass.py --variant ablation_full
+python results_matched_5seed/revision/pass2/summarize_pass2.py
+python results_matched_5seed/revision/pass2/audit_submission_diagnostics.py
+```
+
+See `results_matched_5seed/RUN_PROTOCOL.md` and
+`results_matched_5seed/revision/pass1/PROTOCOL.md` for the evaluation settings.
+The scripts generate the numerical outputs locally.
